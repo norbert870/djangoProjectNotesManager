@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Twoje notatki{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title">➕ Nowa notatka</h5>
+                <form method="post">
+                     {% csrf_token %}
+
+                    <div class="mb-2">
+                        {{ form.title.label_tag }}
+                        {{ form.title }}
+                    </div>
+
+                    <div class="mb-2">
+                        {{ form.content.label_tag }}
+                        {{ form.content }}
+                    </div>
+
+                    <div class="mb-2">
+                        {{ form.category.label_tag }}
+                        {{ form.category }}
+                    </div>
+
+                    <button class="btn btn-primary w-100">Dodaj</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Szukaj notatek..." value="{{ query }}">
+            <button class="btn btn-outline-secondary">Szukaj</button>
+        </div>
+    </form>
+    <div class="col-md-7">
+        {% for note in notes %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5>{{ note.title }}</h5>
+                    <p class="text-muted small">
+                        {{ note.created_at|date:"d.m.Y H:i" }}
+                    </p>
+                    <p>{{ note.content }}</p>
+                </div>
+                <a href="{% url 'edit_note' note.id %}" class="btn btn-sm btn-outline-primary">✏️</a>
+                <a href="{% url 'delete_note' note.id %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+
+            </div>
+        {% empty %}
+            <div class="alert alert-info">
+                Brak notatek
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
